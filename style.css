@@ -1847,3 +1847,19 @@ footer > div:nth-child(2) small {
 .grammar-drop {
     isolation: isolate;
 }
+.drop-button {
+    position: relative;
+    z-index: 999;
+    display: inline-flex;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.special-drop::before {
+    pointer-events: none;
+}
+
+.special-drop > * {
+    position: relative;
+    z-index: 2;
+}
