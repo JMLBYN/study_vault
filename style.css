@@ -1832,3 +1832,18 @@ footer > div:nth-child(2) small {
         padding: 22px;
     }
 }
+.drop-button,
+.grammar-button {
+    position: relative;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.special-drop,
+.grammar-drop {
+    isolation: isolate;
+}
