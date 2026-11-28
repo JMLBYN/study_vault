@@ -35,7 +35,14 @@ const materials = [
         chapter: "Question Paper",
         type: "question",
         file: "bangla-question.pdf"
-    }
+    },
+    {
+        title: "Basic Electricity Question Paper",
+        subject: "Basic Electricity",
+        chapter: "All Chapters",
+        type: "question",
+        file: "basic-electricity-question-paper.pdf"
+    },
 ];
 
 // ==========================================
