@@ -9,12 +9,13 @@
 
 const materials = [
     {
-        title: "English-1 Part-C Suggestion",
+        title: "English-suggestion",
         subject: "English-I",
         chapter: "Part-C",
         type: "suggestion",
-        file: "english-suggestion.pdf"
+        file: "English-1 Part-C Suggestion.pdf"
     },
+    
     {
         title: "Math Question Paper 1",
         subject: "Mathematics-I",
@@ -43,6 +44,7 @@ const materials = [
         type: "question",
         file: "basic-electricity-question-paper.pdf"
     },
+
 ];
 
 // ==========================================
@@ -452,3 +454,13 @@ buildChapters();
 renderMaterials();
 
 console.log("STUDY VAULT loaded successfully!");
+function showEnglishMaterials() {
+    const search = document.getElementById("search");
+
+    search.value = "English";
+    search.dispatchEvent(new Event("input"));
+
+    document.querySelector(".library-section")?.scrollIntoView({
+        behavior: "smooth"
+    });
+}
