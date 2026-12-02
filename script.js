@@ -43,12 +43,6 @@ const materials = [
         type: "question",
         file: "basic-electricity-question-paper.pdf"
     },
-    {
-    title: "Math Answer 1",
-    subject: "Mathematics-I",
-    category: "Notes",
-    file: "math full ans.pdf"
-},
 ];
 
 // ==========================================
@@ -463,25 +457,6 @@ function showEnglishMaterials() {
 
     search.value = "English";
     search.dispatchEvent(new Event("input"));
-
-    document.querySelector(".library-section")?.scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-
-// ==========================================
-// MATH-I SPECIAL EVENT SHORTCUT
-// Added without changing the existing library functions.
-// ==========================================
-
-function showMathMaterials() {
-    const search = document.getElementById("search");
-
-    if (search) {
-        search.value = "Mathematics-I";
-        search.dispatchEvent(new Event("input"));
-    }
 
     document.querySelector(".library-section")?.scrollIntoView({
         behavior: "smooth"
