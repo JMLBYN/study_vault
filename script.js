@@ -1,226 +1,364 @@
 
+/* =================================
+   QUANTUM ZONE - PHYSICS SYSTEM
+================================= */
+
+// PHYSICS MISSION DATA
 const missions = [
   {
     id: 1,
     zone: "vector",
     title: "Parallelogram Law of Vectors",
     desc: "Prove the resultant magnitude and direction of two vectors.",
-    tag: "VECTOR / PROOF"
+    type: "PROOF"
   },
   {
     id: 2,
     zone: "vector",
     title: "Dot & Cross Product",
     desc: "Explain scalar product and vector product with diagrams.",
-    tag: "VECTOR / THEORY"
+    type: "THEORY"
   },
   {
     id: 3,
     zone: "motion",
     title: "Equation of Motion",
-    desc: "Derive s = ut + ½at².",
-    tag: "KINEMATICS / PROOF"
+    desc: "Derive the equation s = ut + ½at².",
+    type: "PROOF"
   },
   {
     id: 4,
     zone: "motion",
     title: "Projectile & Circular Motion",
     desc: "Maximum range, v = ωr and circular arc length.",
-    tag: "MOTION / SHORT Q&A"
+    type: "SHORT QUESTIONS"
   },
   {
     id: 5,
     zone: "motion",
     title: "Centripetal Force",
     desc: "Prove F = mv²/r.",
-    tag: "MOTION / PROOF"
+    type: "PROOF"
   },
   {
     id: 6,
     zone: "motion",
     title: "Projectile Trajectory",
-    desc: "Show that the path of a projectile is a parabola.",
-    tag: "MOTION / PROOF"
+    desc: "Show that a projectile follows a parabolic path.",
+    type: "PROOF"
   },
   {
     id: 7,
     zone: "motion",
     title: "Conservation of Momentum",
     desc: "State and prove the law of conservation of momentum.",
-    tag: "MOTION / PROOF"
+    type: "PROOF"
   },
   {
     id: 8,
     zone: "gravity",
     title: "Gravity Inside Earth",
     desc: "Derive g′ = g(1 − h/R).",
-    tag: "GRAVITATION / PROOF"
+    type: "PROOF"
   },
   {
     id: 9,
     zone: "gravity",
     title: "Escape Velocity",
     desc: "Define escape velocity and derive its expression.",
-    tag: "GRAVITATION / PROOF"
+    type: "PROOF"
   }
 ];
 
+// FORMULA DATA
 const formulas = [
   {
-    tag: "VECTOR / RESULTANT",
+    category: "VECTOR / RESULTANT",
     formula: "R = √(P² + Q² + 2PQ cos α)",
-    detail: "The magnitude of the resultant of two vectors P and Q with angle α between them."
+    explanation: "The magnitude of the resultant of two vectors P and Q with angle α between them."
   },
   {
-    tag: "VECTOR / DIRECTION",
+    category: "VECTOR / DIRECTION",
     formula: "tan θ = Q sin α / (P + Q cos α)",
-    detail: "Gives the angle of the resultant with vector P."
+    explanation: "The direction of the resultant vector relative to vector P."
   },
   {
-    tag: "KINEMATICS / DISPLACEMENT",
+    category: "DOT PRODUCT",
+    formula: "A · B = AB cos θ",
+    explanation: "The scalar product of two vectors."
+  },
+  {
+    category: "CROSS PRODUCT",
+    formula: "A × B = AB sin θ n̂",
+    explanation: "The vector product. Its direction is perpendicular to the plane of the two vectors."
+  },
+  {
+    category: "MOTION / DISPLACEMENT",
     formula: "s = ut + ½at²",
-    detail: "Displacement under constant acceleration."
+    explanation: "Displacement of a body moving with constant acceleration."
   },
   {
-    tag: "CIRCULAR MOTION",
+    category: "CIRCULAR MOTION",
     formula: "v = ωr",
-    detail: "Linear velocity equals angular velocity multiplied by radius."
+    explanation: "Linear velocity equals angular velocity multiplied by radius."
   },
   {
-    tag: "CENTRIPETAL FORCE",
-    formula: "F = mv² / r",
-    detail: "The inward force required for circular motion."
+    category: "CENTRIPETAL FORCE",
+    formula: "F = mv²/r",
+    explanation: "The inward force required for circular motion."
   },
   {
-    tag: "GRAVITATION / DEPTH",
+    category: "GRAVITY / DEPTH",
     formula: "g′ = g(1 − h/R)",
-    detail: "Acceleration due to gravity at depth h inside Earth, under the uniform-density model used in the notes."
+    explanation: "Acceleration due to gravity at depth h inside Earth, using the uniform-density model in the notes."
   },
   {
-    tag: "ESCAPE VELOCITY",
+    category: "ESCAPE VELOCITY",
     formula: "ve = √(2gR)",
-    detail: "Minimum launch speed needed to escape Earth's gravitational attraction in the idealized derivation."
+    explanation: "The escape velocity expression derived in the notes."
   }
 ];
 
-const challenges = [
+// QUIZ DATA
+const questions = [
   {
     question: "What is the formula for linear velocity in circular motion?",
     options: ["v = ωr", "v = u + at", "F = ma", "s = ut"],
     answer: 0,
-    explain: "Correct! Linear velocity is v = ωr."
+    explanation: "Linear velocity is v = ωr."
   },
   {
-    question: "When is the range of a projectile maximum on level ground?",
+    question: "At what angle is projectile range maximum?",
     options: ["30°", "45°", "60°", "90°"],
     answer: 1,
-    explain: "Correct! Maximum range occurs at 45° in the ideal case."
+    explanation: "According to the notes, maximum range occurs at 45°."
   },
   {
     question: "What does the dot product produce?",
     options: ["A vector", "A scalar", "A force", "An acceleration"],
     answer: 1,
-    explain: "Correct! The dot product produces a scalar."
+    explanation: "Dot product produces a scalar quantity."
   },
   {
     question: "Which formula represents centripetal force?",
     options: ["mv/r", "mr/v²", "mv²/r", "mvr"],
     answer: 2,
-    explain: "Correct! F = mv²/r."
+    explanation: "Centripetal force is F = mv²/r."
   },
   {
     question: "What is the shape of a projectile's path?",
     options: ["Circle", "Straight line", "Parabola", "Triangle"],
     answer: 2,
-    explain: "Correct! The projectile follows a parabolic path."
+    explanation: "The projectile follows a parabolic path."
   },
   {
-    question: "What is the expression for escape velocity?",
+    question: "What is the escape velocity expression in the notes?",
     options: ["√(gR)", "√(2gR)", "2gR", "g/R"],
     answer: 1,
-    explain: "Correct! ve = √(2gR)."
+    explanation: "The expression is ve = √(2gR)."
+  },
+  {
+    question: "Which law is used in the momentum proof?",
+    options: [
+      "Newton's first law",
+      "Newton's second law",
+      "Newton's third law",
+      "Hooke's law"
+    ],
+    answer: 2,
+    explanation: "The proof uses Newton's third law."
+  },
+  {
+    question: "What is the formula for displacement under constant acceleration?",
+    options: [
+      "s = ut + ½at²",
+      "F = ma",
+      "v = ωr",
+      "g = GM/R"
+    ],
+    answer: 0,
+    explanation: "The equation is s = ut + ½at²."
   }
 ];
 
-const missionGrid = document.getElementById("missionGrid");
-const formulaGrid = document.getElementById("formulaGrid");
 
-let completed = JSON.parse(localStorage.getItem("physicsCompleted") || "[]");
+/* =================================
+   SAFE PROGRESS STORAGE
+================================= */
+
+let completed = [];
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("quantumPhysicsProgress") || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+    completed = saved.filter(id =>
+      missions.some(mission => mission.id === id)
+    );
+  }
+} catch (error) {
+  completed = [];
+}
+
+
+/* =================================
+   RENDER MISSION CARDS
+================================= */
+
+const missionGrid = document.getElementById("missionGrid");
 
 function renderMissions(filter = "all") {
+
   missionGrid.innerHTML = "";
 
-  missions
-    .filter(m => filter === "all" || m.zone === filter)
-    .forEach(m => {
-      const done = completed.includes(m.id);
+  const filtered = missions.filter(mission =>
+    filter === "all" || mission.zone === filter
+  );
 
-      const card = document.createElement("article");
-      card.className = `mission-card ${done ? "done" : ""}`;
+  filtered.forEach(mission => {
 
-      card.innerHTML = `
-        <small>${m.tag}</small>
-        <h3>${String(m.id).padStart(2, "0")} / ${m.title}</h3>
-        <p>${m.desc}</p>
-        <button>${done ? "✓ COMPLETED" : "MARK COMPLETE +"}</button>
-      `;
+    const isCompleted = completed.includes(mission.id);
 
-      card.querySelector("button").addEventListener("click", () => {
-        if (completed.includes(m.id)) {
-          completed = completed.filter(id => id !== m.id);
-        } else {
-          completed.push(m.id);
-        }
+    const card = document.createElement("article");
 
-        localStorage.setItem("physicsCompleted", JSON.stringify(completed));
-        renderMissions(filter);
-        updateProgress();
-      });
+    card.className =
+      `mission-card ${isCompleted ? "completed" : ""}`;
 
-      missionGrid.appendChild(card);
+    const tag = document.createElement("span");
+    tag.className = "mission-tag";
+    tag.textContent =
+      `${mission.zone.toUpperCase()} / ${mission.type}`;
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      `${String(mission.id).padStart(2, "0")} / ${mission.title}`;
+
+    const description = document.createElement("p");
+    description.textContent = mission.desc;
+
+    const button = document.createElement("button");
+
+    button.innerHTML = isCompleted
+      ? '<i class="fa-solid fa-check"></i> COMPLETED'
+      : '<i class="fa-solid fa-plus"></i> MARK COMPLETE';
+
+    button.addEventListener("click", () => {
+
+      if (completed.includes(mission.id)) {
+        completed = completed.filter(id => id !== mission.id);
+      } else {
+        completed.push(mission.id);
+      }
+
+      try {
+        localStorage.setItem(
+          "quantumPhysicsProgress",
+          JSON.stringify(completed)
+        );
+      } catch (error) {
+        console.warn("Progress could not be saved.");
+      }
+
+      renderMissions(filter);
+      updateProgress();
     });
+
+    card.append(tag, heading, description, button);
+    missionGrid.appendChild(card);
+  });
 }
+
+
+/* =================================
+   PROGRESS BAR
+================================= */
 
 function updateProgress() {
+
+  const total = missions.length;
   const count = completed.length;
-  const percent = (count / missions.length) * 100;
+  const percentage = (count / total) * 100;
 
   document.getElementById("progressText").textContent =
-    `${count} / ${missions.length} COMPLETED`;
+    `${count} / ${total} COMPLETE`;
 
-  document.getElementById("progressFill").style.width = `${percent}%`;
+  document.getElementById("progressFill").style.width =
+    `${percentage}%`;
 }
 
+
+/* =================================
+   MISSION FILTER BUTTONS
+================================= */
+
 document.querySelectorAll(".filter").forEach(button => {
+
   button.addEventListener("click", () => {
-    document.querySelector(".filter.active").classList.remove("active");
+
+    document.querySelectorAll(".filter").forEach(item => {
+      item.classList.remove("active");
+    });
+
     button.classList.add("active");
+
     renderMissions(button.dataset.filter);
   });
 });
 
-document.querySelectorAll("[data-zone]").forEach(link => {
-  link.addEventListener("click", () => {
-    const zone = link.dataset.zone;
 
-    document.querySelectorAll(".filter").forEach(b => {
-      b.classList.toggle("active", b.dataset.filter === zone);
+/* =================================
+   TOPIC CARD BUTTONS
+================================= */
+
+document.querySelectorAll(".topic-card button").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const filter = button.dataset.filter;
+
+    document.querySelectorAll(".filter").forEach(item => {
+      item.classList.toggle(
+        "active",
+        item.dataset.filter === filter
+      );
     });
 
-    renderMissions(zone);
+    renderMissions(filter);
+
+    document.getElementById("missions").scrollIntoView({
+      behavior: "smooth"
+    });
   });
 });
 
+
+/* =================================
+   FORMULA REACTOR
+================================= */
+
+const formulaGrid = document.getElementById("formulaGrid");
+
 function renderFormulas() {
-  formulas.forEach(f => {
+
+  formulaGrid.innerHTML = "";
+
+  formulas.forEach(formula => {
+
     const card = document.createElement("article");
     card.className = "formula-card";
 
-    card.innerHTML = `
-      <small>${f.tag}</small>
-      <h3>${f.formula}</h3>
-      <p>${f.detail}</p>
-    `;
+    const category = document.createElement("small");
+    category.textContent = formula.category;
+
+    const heading = document.createElement("h3");
+    heading.textContent = formula.formula;
+
+    const explanation = document.createElement("p");
+    explanation.textContent = formula.explanation;
+
+    card.append(category, heading, explanation);
 
     card.addEventListener("click", () => {
       card.classList.toggle("open");
@@ -230,45 +368,75 @@ function renderFormulas() {
   });
 }
 
-// RANDOM PHYSICS CHALLENGE
-let currentChallenge = null;
-let challengeAnswered = false;
 
-function newChallenge() {
-  currentChallenge = challenges[
-    Math.floor(Math.random() * challenges.length)
-  ];
+/* =================================
+   RANDOM PHYSICS QUIZ
+================================= */
 
-  challengeAnswered = false;
+let currentQuestion = null;
+let questionNumber = 0;
+let answered = false;
+let previousQuestion = -1;
 
-  document.getElementById("challengeNumber").textContent =
-    `QUESTION ${String(challenges.indexOf(currentChallenge) + 1).padStart(3, "0")}`;
+function newQuiz() {
 
-  document.getElementById("challengeQuestion").textContent =
-    currentChallenge.question;
+  let index;
 
-  document.getElementById("challengeResult").textContent = "";
+  do {
+    index = Math.floor(Math.random() * questions.length);
+  } while (questions.length > 1 && index === previousQuestion);
 
-  const optionsBox = document.getElementById("challengeOptions");
+  previousQuestion = index;
+  currentQuestion = questions[index];
+
+  answered = false;
+  questionNumber++;
+
+  document.getElementById("quizCount").textContent =
+    `CHALLENGE ${String(questionNumber).padStart(3, "0")}`;
+
+  document.getElementById("quizQuestion").textContent =
+    currentQuestion.question;
+
+  document.getElementById("quizFeedback").textContent = "";
+
+  const optionsBox = document.getElementById("quizOptions");
   optionsBox.innerHTML = "";
 
-  currentChallenge.options.forEach((option, index) => {
+  currentQuestion.options.forEach((option, index) => {
+
     const button = document.createElement("button");
-    button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+
+    button.textContent =
+      `${String.fromCharCode(65 + index)}. ${option}`;
 
     button.addEventListener("click", () => {
-      if (challengeAnswered) return;
 
-      challengeAnswered = true;
+      if (answered) return;
 
-      const correct = index === currentChallenge.answer;
+      answered = true;
 
-      document.getElementById("challengeResult").textContent =
-        correct ? `✓ ${currentChallenge.explain}` :
-        `✕ Not quite! ${currentChallenge.explain}`;
+      const correct = index === currentQuestion.answer;
 
-      optionsBox.querySelectorAll("button").forEach(b => {
-        b.disabled = true;
+      if (correct) {
+        button.classList.add("correct");
+        document.getElementById("quizFeedback").textContent =
+          `✓ CORRECT! ${currentQuestion.explanation}`;
+      } else {
+        button.classList.add("incorrect");
+
+        const correctButton = optionsBox.children[
+          currentQuestion.answer
+        ];
+
+        correctButton.classList.add("correct");
+
+        document.getElementById("quizFeedback").textContent =
+          `✕ NOT QUITE! ${currentQuestion.explanation}`;
+      }
+
+      optionsBox.querySelectorAll("button").forEach(item => {
+        item.disabled = true;
       });
     });
 
@@ -276,10 +444,53 @@ function newChallenge() {
   });
 }
 
-document.getElementById("nextChallenge").addEventListener("click", newChallenge);
+document.getElementById("nextQuiz").addEventListener(
+  "click",
+  newQuiz
+);
 
-// START EVERYTHING
+
+/* =================================
+   FLOATING PARTICLES
+================================= */
+
+const particleContainer = document.getElementById("particles");
+
+function createParticles() {
+
+  // Keep the animation light on mobile.
+  const amount = window.innerWidth <= 600 ? 14 : 28;
+
+  particleContainer.innerHTML = "";
+
+  for (let i = 0; i < amount; i++) {
+
+    const particle = document.createElement("span");
+    particle.className = "particle";
+
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.animationDuration =
+      `${8 + Math.random() * 15}s`;
+
+    particle.style.animationDelay =
+      `${Math.random() * -20}s`;
+
+    particle.style.opacity =
+      `${0.2 + Math.random() * 0.5}`;
+
+    particleContainer.appendChild(particle);
+  }
+}
+
+
+/* =================================
+   INITIALIZE EVERYTHING
+================================= */
+
 renderMissions();
 renderFormulas();
 updateProgress();
-newChallenge();
+newQuiz();
+createParticles();
+
+console.log("QUANTUM ZONE SYSTEM ONLINE");
