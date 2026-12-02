@@ -1,464 +1,285 @@
 
-// ==========================================
-// STUDY VAULT - PDF DATABASE
-// ==========================================
-
-// Add your PDFs here.
-// Keep the PDF files in the same folder as index.html,
-// or include the folder name in the file path, e.g. "pdfs/math.pdf".
-
-const materials = [
-    {
-        title: "English-1 Part-C Suggestion",
-        subject: "English-I",
-        chapter: "Part-C",
-        type: "suggestion",
-        file: "english-suggestion.pdf"
-    },
-    {
-        title: "Math Question Paper 1",
-        subject: "Mathematics-I",
-        chapter: "Question Paper",
-        type: "question",
-        file: "math-question-1.pdf"
-    },
-    {
-        title: "Physics Question Paper 1",
-        subject: "Physics-I",
-        chapter: "Question Paper",
-        type: "question",
-        file: "physics-question-1.pdf"
-    },
-    {
-        title: "Bangla Question Paper",
-        subject: "Bangla-I",
-        chapter: "Question Paper",
-        type: "question",
-        file: "bangla-question.pdf"
-    },
-    {
-        title: "Basic Electricity Question Paper",
-        subject: "Basic Electricity",
-        chapter: "All Chapters",
-        type: "question",
-        file: "basic-electricity-question-paper.pdf"
-    },
+const missions = [
+  {
+    id: 1,
+    zone: "vector",
+    title: "Parallelogram Law of Vectors",
+    desc: "Prove the resultant magnitude and direction of two vectors.",
+    tag: "VECTOR / PROOF"
+  },
+  {
+    id: 2,
+    zone: "vector",
+    title: "Dot & Cross Product",
+    desc: "Explain scalar product and vector product with diagrams.",
+    tag: "VECTOR / THEORY"
+  },
+  {
+    id: 3,
+    zone: "motion",
+    title: "Equation of Motion",
+    desc: "Derive s = ut + ½at².",
+    tag: "KINEMATICS / PROOF"
+  },
+  {
+    id: 4,
+    zone: "motion",
+    title: "Projectile & Circular Motion",
+    desc: "Maximum range, v = ωr and circular arc length.",
+    tag: "MOTION / SHORT Q&A"
+  },
+  {
+    id: 5,
+    zone: "motion",
+    title: "Centripetal Force",
+    desc: "Prove F = mv²/r.",
+    tag: "MOTION / PROOF"
+  },
+  {
+    id: 6,
+    zone: "motion",
+    title: "Projectile Trajectory",
+    desc: "Show that the path of a projectile is a parabola.",
+    tag: "MOTION / PROOF"
+  },
+  {
+    id: 7,
+    zone: "motion",
+    title: "Conservation of Momentum",
+    desc: "State and prove the law of conservation of momentum.",
+    tag: "MOTION / PROOF"
+  },
+  {
+    id: 8,
+    zone: "gravity",
+    title: "Gravity Inside Earth",
+    desc: "Derive g′ = g(1 − h/R).",
+    tag: "GRAVITATION / PROOF"
+  },
+  {
+    id: 9,
+    zone: "gravity",
+    title: "Escape Velocity",
+    desc: "Define escape velocity and derive its expression.",
+    tag: "GRAVITATION / PROOF"
+  }
 ];
 
-// ==========================================
-// SUBJECT INFORMATION
-// ==========================================
-
-const subjects = [
-    { name: "Mathematics-I", icon: "📐" },
-    { name: "Physics-I", icon: "⚡" },
-    { name: "Bangla-I", icon: "📖" },
-    { name: "English-I", icon: "🔤" },
-    { name: "Computer Office Application", icon: "💻" },
-    { name: "Basic Electricity", icon: "🔌" },
-    { name: "Engineering Drawing", icon: "✏️" }
+const formulas = [
+  {
+    tag: "VECTOR / RESULTANT",
+    formula: "R = √(P² + Q² + 2PQ cos α)",
+    detail: "The magnitude of the resultant of two vectors P and Q with angle α between them."
+  },
+  {
+    tag: "VECTOR / DIRECTION",
+    formula: "tan θ = Q sin α / (P + Q cos α)",
+    detail: "Gives the angle of the resultant with vector P."
+  },
+  {
+    tag: "KINEMATICS / DISPLACEMENT",
+    formula: "s = ut + ½at²",
+    detail: "Displacement under constant acceleration."
+  },
+  {
+    tag: "CIRCULAR MOTION",
+    formula: "v = ωr",
+    detail: "Linear velocity equals angular velocity multiplied by radius."
+  },
+  {
+    tag: "CENTRIPETAL FORCE",
+    formula: "F = mv² / r",
+    detail: "The inward force required for circular motion."
+  },
+  {
+    tag: "GRAVITATION / DEPTH",
+    formula: "g′ = g(1 − h/R)",
+    detail: "Acceleration due to gravity at depth h inside Earth, under the uniform-density model used in the notes."
+  },
+  {
+    tag: "ESCAPE VELOCITY",
+    formula: "ve = √(2gR)",
+    detail: "Minimum launch speed needed to escape Earth's gravitational attraction in the idealized derivation."
+  }
 ];
 
-// ==========================================
-// ELEMENTS
-// ==========================================
+const challenges = [
+  {
+    question: "What is the formula for linear velocity in circular motion?",
+    options: ["v = ωr", "v = u + at", "F = ma", "s = ut"],
+    answer: 0,
+    explain: "Correct! Linear velocity is v = ωr."
+  },
+  {
+    question: "When is the range of a projectile maximum on level ground?",
+    options: ["30°", "45°", "60°", "90°"],
+    answer: 1,
+    explain: "Correct! Maximum range occurs at 45° in the ideal case."
+  },
+  {
+    question: "What does the dot product produce?",
+    options: ["A vector", "A scalar", "A force", "An acceleration"],
+    answer: 1,
+    explain: "Correct! The dot product produces a scalar."
+  },
+  {
+    question: "Which formula represents centripetal force?",
+    options: ["mv/r", "mr/v²", "mv²/r", "mvr"],
+    answer: 2,
+    explain: "Correct! F = mv²/r."
+  },
+  {
+    question: "What is the shape of a projectile's path?",
+    options: ["Circle", "Straight line", "Parabola", "Triangle"],
+    answer: 2,
+    explain: "Correct! The projectile follows a parabolic path."
+  },
+  {
+    question: "What is the expression for escape velocity?",
+    options: ["√(gR)", "√(2gR)", "2gR", "g/R"],
+    answer: 1,
+    explain: "Correct! ve = √(2gR)."
+  }
+];
 
-const subjectGrid = document.getElementById("subject-grid");
-const materialsGrid = document.getElementById("materials-grid");
+const missionGrid = document.getElementById("missionGrid");
+const formulaGrid = document.getElementById("formulaGrid");
 
-const searchInput = document.getElementById("search");
-const chapterFilter = document.getElementById("chapter-filter");
-const sortSelect = document.getElementById("sort");
+let completed = JSON.parse(localStorage.getItem("physicsCompleted") || "[]");
 
-const activeLabel = document.getElementById("active-label");
-const resultCount = document.getElementById("result-count");
+function renderMissions(filter = "all") {
+  missionGrid.innerHTML = "";
 
-const totalFiles = document.getElementById("total-files");
-const typeCount = document.getElementById("type-count");
+  missions
+    .filter(m => filter === "all" || m.zone === filter)
+    .forEach(m => {
+      const done = completed.includes(m.id);
 
-const emptyMessage = document.getElementById("empty");
+      const card = document.createElement("article");
+      card.className = `mission-card ${done ? "done" : ""}`;
 
-const previewModal = document.getElementById("preview-modal");
-const previewTitle = document.getElementById("preview-title");
-const previewMeta = document.getElementById("preview-meta");
-const pdfFrame = document.getElementById("pdf-frame");
+      card.innerHTML = `
+        <small>${m.tag}</small>
+        <h3>${String(m.id).padStart(2, "0")} / ${m.title}</h3>
+        <p>${m.desc}</p>
+        <button>${done ? "✓ COMPLETED" : "MARK COMPLETE +"}</button>
+      `;
 
-const downloadLink = document.getElementById("download-link");
-const fallbackOpen = document.getElementById("fallback-open");
+      card.querySelector("button").addEventListener("click", () => {
+        if (completed.includes(m.id)) {
+          completed = completed.filter(id => id !== m.id);
+        } else {
+          completed.push(m.id);
+        }
 
-// ==========================================
-// FILTER STATE
-// ==========================================
+        localStorage.setItem("physicsCompleted", JSON.stringify(completed));
+        renderMissions(filter);
+        updateProgress();
+      });
 
-let selectedSubject = "all";
-let selectedType = "all";
-
-// ==========================================
-// BUILD SUBJECT CARDS
-// ==========================================
-
-function buildSubjects() {
-    if (!subjectGrid) return;
-
-    subjectGrid.innerHTML = "";
-
-    subjects.forEach(subject => {
-        const count = materials.filter(
-            item => item.subject === subject.name
-        ).length;
-
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "subject-card";
-
-        card.innerHTML = `
-            <span class="subject-icon">${subject.icon}</span>
-            <span class="subject-name">${subject.name}</span>
-            <span class="subject-count">${count} FILES</span>
-        `;
-
-        card.addEventListener("click", () => {
-            selectedSubject = subject.name;
-            renderMaterials();
-
-            document.querySelector(".library-section")
-                ?.scrollIntoView({ behavior: "smooth" });
-        });
-
-        subjectGrid.appendChild(card);
+      missionGrid.appendChild(card);
     });
 }
 
-// ==========================================
-// BUILD CHAPTER FILTER
-// ==========================================
+function updateProgress() {
+  const count = completed.length;
+  const percent = (count / missions.length) * 100;
 
-function buildChapters() {
-    if (!chapterFilter) return;
+  document.getElementById("progressText").textContent =
+    `${count} / ${missions.length} COMPLETED`;
 
-    const chapters = [
-        ...new Set(materials.map(item => item.chapter))
-    ];
-
-    chapterFilter.innerHTML = `
-        <option value="all">All chapters</option>
-    `;
-
-    chapters.forEach(chapter => {
-        const option = document.createElement("option");
-        option.value = chapter;
-        option.textContent = chapter;
-        chapterFilter.appendChild(option);
-    });
+  document.getElementById("progressFill").style.width = `${percent}%`;
 }
 
-// ==========================================
-// CREATE PDF CARD
-// ==========================================
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelector(".filter.active").classList.remove("active");
+    button.classList.add("active");
+    renderMissions(button.dataset.filter);
+  });
+});
 
-function createMaterialCard(item) {
+document.querySelectorAll("[data-zone]").forEach(link => {
+  link.addEventListener("click", () => {
+    const zone = link.dataset.zone;
+
+    document.querySelectorAll(".filter").forEach(b => {
+      b.classList.toggle("active", b.dataset.filter === zone);
+    });
+
+    renderMissions(zone);
+  });
+});
+
+function renderFormulas() {
+  formulas.forEach(f => {
     const card = document.createElement("article");
-    card.className = "material-card";
-
-    const typeLabel = {
-        notes: "CLASS NOTES",
-        question: "QUESTION PAPER",
-        suggestion: "SUGGESTION"
-    }[item.type] || "PDF FILE";
-
-    const filePath = encodeURI(item.file);
+    card.className = "formula-card";
 
     card.innerHTML = `
-        <div class="material-top">
-            <span class="pdf-icon">📄</span>
-            <span class="material-type">${typeLabel}</span>
-        </div>
-
-        <h3></h3>
-
-        <p class="material-subject"></p>
-        <p class="material-chapter"></p>
-
-        <div class="material-actions">
-            <button class="view-pdf" type="button">
-                VIEW PDF ↗
-            </button>
-
-            <a class="download-pdf" href="${filePath}" download>
-                DOWNLOAD ↓
-            </a>
-        </div>
+      <small>${f.tag}</small>
+      <h3>${f.formula}</h3>
+      <p>${f.detail}</p>
     `;
 
-    // Use textContent for titles and labels.
-    card.querySelector("h3").textContent = item.title;
-    card.querySelector(".material-subject").textContent = item.subject;
-    card.querySelector(".material-chapter").textContent = item.chapter;
-
-    card.querySelector(".view-pdf").addEventListener("click", () => {
-        openPreview(item);
+    card.addEventListener("click", () => {
+      card.classList.toggle("open");
     });
 
-    return card;
+    formulaGrid.appendChild(card);
+  });
 }
 
-// ==========================================
-// RENDER MATERIALS
-// ==========================================
+// RANDOM PHYSICS CHALLENGE
+let currentChallenge = null;
+let challengeAnswered = false;
 
-function renderMaterials() {
-    if (!materialsGrid) return;
+function newChallenge() {
+  currentChallenge = challenges[
+    Math.floor(Math.random() * challenges.length)
+  ];
 
-    const searchText = searchInput
-        ? searchInput.value.toLowerCase().trim()
-        : "";
+  challengeAnswered = false;
 
-    const chapter = chapterFilter
-        ? chapterFilter.value
-        : "all";
+  document.getElementById("challengeNumber").textContent =
+    `QUESTION ${String(challenges.indexOf(currentChallenge) + 1).padStart(3, "0")}`;
 
-    let filtered = materials.filter(item => {
-        const matchesSubject =
-            selectedSubject === "all" ||
-            item.subject === selectedSubject;
+  document.getElementById("challengeQuestion").textContent =
+    currentChallenge.question;
 
-        const matchesType =
-            selectedType === "all" ||
-            item.type === selectedType;
+  document.getElementById("challengeResult").textContent = "";
 
-        const matchesChapter =
-            chapter === "all" ||
-            item.chapter === chapter;
+  const optionsBox = document.getElementById("challengeOptions");
+  optionsBox.innerHTML = "";
 
-        const searchableText = [
-            item.title,
-            item.subject,
-            item.chapter,
-            item.type
-        ].join(" ").toLowerCase();
+  currentChallenge.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
 
-        const matchesSearch = searchableText.includes(searchText);
-
-        return (
-            matchesSubject &&
-            matchesType &&
-            matchesChapter &&
-            matchesSearch
-        );
-    });
-
-    // SORTING
-    if (sortSelect) {
-        if (sortSelect.value === "az") {
-            filtered.sort((a, b) =>
-                a.title.localeCompare(b.title)
-            );
-        }
-
-        if (sortSelect.value === "subject") {
-            filtered.sort((a, b) =>
-                a.subject.localeCompare(b.subject)
-            );
-        }
-    }
-
-    // DISPLAY CARDS
-    materialsGrid.innerHTML = "";
-
-    filtered.forEach(item => {
-        materialsGrid.appendChild(createMaterialCard(item));
-    });
-
-    // RESULT COUNT
-    if (resultCount) {
-        resultCount.textContent = filtered.length;
-    }
-
-    // ACTIVE FILTER LABEL
-    if (activeLabel) {
-        const subjectLabel = selectedSubject === "all"
-            ? "ALL SUBJECTS"
-            : selectedSubject.toUpperCase();
-
-        const typeLabel = selectedType === "all"
-            ? "EVERYTHING"
-            : selectedType.toUpperCase();
-
-        activeLabel.textContent = `${typeLabel} / ${subjectLabel}`;
-    }
-
-    // EMPTY STATE
-    if (emptyMessage) {
-        emptyMessage.classList.toggle(
-            "hidden",
-            filtered.length !== 0
-        );
-    }
-}
-
-// ==========================================
-// PDF PREVIEW
-// ==========================================
-
-function openPreview(item) {
-    const filePath = encodeURI(item.file);
-
-    if (previewTitle) {
-        previewTitle.textContent = item.title;
-    }
-
-    if (previewMeta) {
-        previewMeta.textContent =
-            `${item.subject} • ${item.chapter}`;
-    }
-
-    if (pdfFrame) {
-        pdfFrame.src = `${filePath}#toolbar=1&navpanes=0`;
-    }
-
-    if (downloadLink) {
-        downloadLink.href = filePath;
-        downloadLink.download = item.file.split("/").pop();
-    }
-
-    if (fallbackOpen) {
-        fallbackOpen.href = filePath;
-    }
-
-    if (previewModal) {
-        previewModal.classList.remove("hidden");
-        previewModal.classList.add("active");
-    }
-
-    document.body.classList.add("modal-open");
-}
-
-// ==========================================
-// CLOSE PREVIEW
-// ==========================================
-
-function closePreview() {
-    if (previewModal) {
-        previewModal.classList.remove("active");
-        previewModal.classList.add("hidden");
-    }
-
-    if (pdfFrame) {
-        pdfFrame.src = "about:blank";
-    }
-
-    document.body.classList.remove("modal-open");
-}
-
-document.getElementById("close-preview")
-    ?.addEventListener("click", closePreview);
-
-document.getElementById("modal-backdrop")
-    ?.addEventListener("click", closePreview);
-
-// ==========================================
-// CATEGORY FILTERS
-// ==========================================
-
-document.querySelectorAll("[data-kind]").forEach(button => {
     button.addEventListener("click", () => {
-        document.querySelectorAll("[data-kind]").forEach(btn => {
-            btn.classList.remove("active");
-        });
+      if (challengeAnswered) return;
 
-        button.classList.add("active");
-        selectedType = button.dataset.kind;
+      challengeAnswered = true;
 
-        renderMaterials();
-    });
-});
+      const correct = index === currentChallenge.answer;
 
-// ==========================================
-// SEARCH AND FILTERS
-// ==========================================
+      document.getElementById("challengeResult").textContent =
+        correct ? `✓ ${currentChallenge.explain}` :
+        `✕ Not quite! ${currentChallenge.explain}`;
 
-searchInput?.addEventListener("input", renderMaterials);
-chapterFilter?.addEventListener("change", renderMaterials);
-sortSelect?.addEventListener("change", renderMaterials);
-
-// ==========================================
-// RESET FILTERS
-// ==========================================
-
-function resetFilters() {
-    selectedSubject = "all";
-    selectedType = "all";
-
-    if (searchInput) searchInput.value = "";
-    if (chapterFilter) chapterFilter.value = "all";
-
-    if (sortSelect) sortSelect.value = "newest";
-
-    document.querySelectorAll("[data-kind]").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.kind === "all"
-        );
+      optionsBox.querySelectorAll("button").forEach(b => {
+        b.disabled = true;
+      });
     });
 
-    renderMaterials();
+    optionsBox.appendChild(button);
+  });
 }
 
-document.getElementById("clear-filters")
-    ?.addEventListener("click", resetFilters);
+document.getElementById("nextChallenge").addEventListener("click", newChallenge);
 
-document.getElementById("empty-reset")
-    ?.addEventListener("click", resetFilters);
-
-// ==========================================
-// STATISTICS
-// ==========================================
-
-if (totalFiles) {
-    totalFiles.textContent = materials.length;
-}
-
-if (typeCount) {
-    typeCount.textContent = 3;
-}
-
-// ==========================================
-// KEYBOARD SHORTCUTS
-// ==========================================
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        closePreview();
-    }
-
-    if (
-        event.key === "/" &&
-        document.activeElement !== searchInput &&
-        !event.ctrlKey &&
-        !event.altKey &&
-        !event.metaKey
-    ) {
-        event.preventDefault();
-        searchInput?.focus();
-    }
-});
-
-// ==========================================
-// START WEBSITE
-// ==========================================
-
-buildSubjects();
-buildChapters();
-renderMaterials();
-
-console.log("STUDY VAULT loaded successfully!");
-function showEnglishMaterials() {
-    const search = document.getElementById("search");
-
-    search.value = "English";
-    search.dispatchEvent(new Event("input"));
-
-    document.querySelector(".library-section")?.scrollIntoView({
-        behavior: "smooth"
-    });
-}
+// START EVERYTHING
+renderMissions();
+renderFormulas();
+updateProgress();
+newChallenge();
