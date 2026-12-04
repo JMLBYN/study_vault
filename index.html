@@ -1,29 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b14">
-
   <title>PHYSICS // QUANTUM ZONE</title>
 
-  <link rel="stylesheet" href="style.css">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
   <div class="background-grid"></div>
   <div class="glow glow-one"></div>
   <div class="glow glow-two"></div>
   <div id="particles"></div>
 
-  <!-- NAVBAR -->
   <header class="navbar">
     <a href="#" class="brand">
       <i class="fa-solid fa-atom"></i>
@@ -35,73 +29,55 @@
       EVENT ACTIVE
     </div>
 
-    <a href="#archive" class="nav-pdf">
-      <i class="fa-solid fa-file-pdf"></i>
-      NOTES
-    </a>
+    <nav class="nav-actions">
+      <a href="#social-links" class="social-nav-link">
+        <i class="fa-solid fa-share-nodes"></i> SOCIAL
+      </a>
+      <a href="#archive" class="nav-pdf">
+        <i class="fa-solid fa-file-pdf"></i> NOTES
+      </a>
+    </nav>
   </header>
 
   <main>
-
-    <!-- HERO -->
     <section class="hero">
-
       <div class="hero-content">
-        <div class="event-tag">
+        <div class="event-tag reveal">
           <span class="tag-line"></span>
           STUDY VAULT / SPECIAL EVENT 001
         </div>
 
-        <h1>
-          QUANTUM<br>
-          <span>ZONE</span>
-        </h1>
-<h2>BY JAMIL BHUYAN</h2>
-        <p class="hero-subtitle">
-          PHYSICS-I / MID 1ST SEMESTER
-        </p>
+        <h1 class="reveal">QUANTUM<br><span>ZONE</span></h1>
+        <h2 class="reveal">BY JAMIL BHUYAN</h2>
 
-        <p class="hero-description">
-          Explore the laws of motion, understand vectors,
-          and unlock the mysteries of gravity.
-        </p>
+        <p class="hero-subtitle reveal">PHYSICS-I / MID 1ST SEMESTER</p>
 
-        <div class="hero-buttons">
-          <a href="#missions" class="btn btn-primary">
-            <i class="fa-solid fa-rocket"></i>
-            ENTER THE ZONE
+        <div class="hero-description reveal">
+          <span id="autoText"></span><span class="typing-cursor">|</span>
+        </div>
+
+        <div class="hero-buttons reveal">
+          <a href="#quiz" class="btn btn-primary">
+            <i class="fa-solid fa-rocket"></i> ENTER THE ZONE
           </a>
-
-          <a href="physics-mid-1.pdf" target="_blank" class="btn btn-outline">
-            <i class="fa-solid fa-file-pdf"></i>
-            OPEN PDF
+          <a href="#archive" class="btn btn-outline">
+            <i class="fa-solid fa-file-pdf"></i> OPEN PDF
           </a>
         </div>
 
-        <div class="hero-mini-info">
-          <span><i class="fa-solid fa-book-open"></i> 08 PAGES</span>
-          <span><i class="fa-solid fa-bullseye"></i> 09 QUESTIONS</span>
+        <div class="hero-mini-info reveal">
+          <span><i class="fa-solid fa-book-open"></i> 03 PDFS</span>
+          <span><i class="fa-solid fa-bullseye"></i> 27 QUESTIONS</span>
           <span><i class="fa-solid fa-atom"></i> 03 TOPICS</span>
         </div>
       </div>
 
-      <!-- ANIMATED ATOM -->
-      <div class="atom-container">
+      <div class="atom-container reveal">
         <div class="atom-glow"></div>
-        <div class="atom-core">
-          <i class="fa-solid fa-atom"></i>
-        </div>
-
-        <div class="atom-orbit orbit-one">
-          <span></span>
-        </div>
-        <div class="atom-orbit orbit-two">
-          <span></span>
-        </div>
-        <div class="atom-orbit orbit-three">
-          <span></span>
-        </div>
-
+        <div class="atom-core"><i class="fa-solid fa-atom"></i></div>
+        <div class="atom-orbit orbit-one"><span></span></div>
+        <div class="atom-orbit orbit-two"><span></span></div>
+        <div class="atom-orbit orbit-three"><span></span></div>
         <div class="atom-caption">
           <span>ATOM SYSTEM</span>
           <small>ENERGY: ACTIVE</small>
@@ -112,221 +88,186 @@
         <span>SCROLL TO EXPLORE</span>
         <i class="fa-solid fa-angles-down"></i>
       </div>
-
     </section>
 
-    <!-- QUICK STATS -->
     <section class="stats">
-      <div class="stat">
+      <div class="stat reveal">
         <i class="fa-solid fa-crosshairs"></i>
         <strong>09</strong>
         <span>MISSIONS</span>
       </div>
-
-      <div class="stat">
+      <div class="stat reveal">
         <i class="fa-solid fa-layer-group"></i>
         <strong>03</strong>
         <span>TOPICS</span>
       </div>
-
-      <div class="stat">
+      <div class="stat reveal">
         <i class="fa-solid fa-file-pdf"></i>
-        <strong>08</strong>
-        <span>PDF PAGES</span>
+        <strong>03</strong>
+        <span>PDF FILES</span>
       </div>
-
-      <div class="stat">
+      <div class="stat reveal">
         <i class="fa-solid fa-infinity"></i>
         <strong>∞</strong>
         <span>KNOWLEDGE</span>
       </div>
     </section>
 
-    <!-- TOPIC ZONES -->
-    <section class="section" id="topics">
-
-      <div class="section-title">
-        <div>
-          <span class="section-index">01 / DISCOVER</span>
-          <h2>THE <span>UNIVERSE</span></h2>
-        </div>
-        <p>SELECT A DIMENSION</p>
-      </div>
-
-      <div class="topic-grid">
-
-        <article class="topic-card vector-card">
-          <div class="topic-icon">
-            <i class="fa-solid fa-arrows-up-down-left-right"></i>
-          </div>
-          <span class="topic-number">ZONE_01</span>
-          <h3>VECTOR</h3>
-          <p>Magnitude, direction, dot product and cross product.</p>
-          <button data-filter="vector">
-            EXPLORE <i class="fa-solid fa-arrow-right"></i>
-          </button>
-          <div class="topic-watermark">↗</div>
-        </article>
-
-        <article class="topic-card motion-card">
-          <div class="topic-icon">
-            <i class="fa-solid fa-gauge-high"></i>
-          </div>
-          <span class="topic-number">ZONE_02</span>
-          <h3>KINEMATICS</h3>
-          <p>Motion, projectile, circular motion and momentum.</p>
-          <button data-filter="motion">
-            EXPLORE <i class="fa-solid fa-arrow-right"></i>
-          </button>
-          <div class="topic-watermark">◉</div>
-        </article>
-
-        <article class="topic-card gravity-card">
-          <div class="topic-icon">
-            <i class="fa-solid fa-earth-asia"></i>
-          </div>
-          <span class="topic-number">ZONE_03</span>
-          <h3>GRAVITATION</h3>
-          <p>Gravity inside Earth and escape velocity.</p>
-          <button data-filter="gravity">
-            EXPLORE <i class="fa-solid fa-arrow-right"></i>
-          </button>
-          <div class="topic-watermark">◎</div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- MISSIONS -->
-    <section class="section" id="missions">
-
-      <div class="section-title">
-        <div>
-          <span class="section-index">02 / YOUR OBJECTIVES</span>
-          <h2>MISSION <span>CONTROL</span></h2>
-        </div>
-        <div class="mission-progress">
-          <span id="progressText">0 / 9 COMPLETE</span>
-          <div class="progress-track">
-            <div id="progressFill"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="filter-list">
-        <button class="filter active" data-filter="all">ALL</button>
-        <button class="filter" data-filter="vector">VECTOR</button>
-        <button class="filter" data-filter="motion">MOTION</button>
-        <button class="filter" data-filter="gravity">GRAVITY</button>
-      </div>
-
-      <div class="mission-grid" id="missionGrid"></div>
-
-    </section>
-
-    <!-- FORMULA LAB -->
-    <section class="section formula-section" id="formulas">
-
-      <div class="section-title">
-        <div>
-          <span class="section-index">03 / KNOWLEDGE CORE</span>
-          <h2>FORMULA <span>REACTOR</span></h2>
-        </div>
-        <p>TAP TO UNLOCK</p>
-      </div>
-
-      <div class="formula-grid" id="formulaGrid"></div>
-
-    </section>
-
-    <!-- CHALLENGE -->
-    <section class="section challenge-section">
-
-      <div class="challenge-heading">
-        <span class="section-index">04 / SYSTEM TEST</span>
+    <section class="section challenge-section" id="quiz">
+      <div class="challenge-heading reveal">
+        <span class="section-index">01 / SYSTEM TEST</span>
         <h2>TEST YOUR <span>BRAIN</span></h2>
-        <p>One random question. One chance to prove your knowledge.</p>
+        <p>২৭টি প্রশ্ন থেকে অনুশীলন করো। প্রতিবার অপশনগুলোর অবস্থান বদলে যাবে।</p>
       </div>
 
-      <div class="quiz-box">
+      <div class="quiz-box reveal">
         <div class="quiz-top">
-          <span><i class="fa-solid fa-brain"></i> BRAIN SIMULATOR</span>
-          <span id="quizCount">CHALLENGE 001</span>
+          <span><i class="fa-solid fa-brain"></i> PHYSICS MCQ</span>
+          <span id="quizCount">প্রশ্ন ০১ / ২৭</span>
         </div>
 
-        <h3 id="quizQuestion">Loading question...</h3>
+        <div class="quiz-progress">
+          <span id="quizProgress"></span>
+        </div>
 
+        <h3 id="quizQuestion">প্রশ্ন লোড হচ্ছে...</h3>
         <div class="quiz-options" id="quizOptions"></div>
+        <p id="quizFeedback" aria-live="polite"></p>
 
-        <p id="quizFeedback"></p>
-
-        <button class="btn btn-primary quiz-next" id="nextQuiz">
-          NEXT CHALLENGE <i class="fa-solid fa-rotate"></i>
-        </button>
+        <div class="quiz-bottom">
+          <span id="scoreDisplay">স্কোর: ০</span>
+          <button class="btn btn-primary quiz-next" id="nextQuiz">
+            পরের প্রশ্ন <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </div>
-
     </section>
 
-    <!-- PDF ARCHIVE -->
     <section class="section archive-section" id="archive">
-
-      <div class="section-title">
+      <div class="section-title reveal">
         <div>
-          <span class="section-index">05 / KNOWLEDGE ARCHIVE</span>
-          <h2>YOUR <span>STUDY FILE</span></h2>
+          <span class="section-index">02 / KNOWLEDGE ARCHIVE</span>
+          <h2>YOUR <span>STUDY FILES</span></h2>
         </div>
         <i class="fa-solid fa-folder-open archive-heading-icon"></i>
       </div>
 
-      <div class="archive-card">
-        <div class="pdf-cover">
-          <i class="fa-solid fa-file-pdf"></i>
-          <span>PDF</span>
-        </div>
-
-        <div class="archive-info">
-          <span class="archive-label">OFFICIAL STUDY MATERIAL</span>
-          <h3>Physics-I</h3>
-          <p>Mid 1st Semester / Vector, Kinematics & Gravitation</p>
-          <div class="archive-meta">
-            <span>8 PAGES</span>
-            <span>9 QUESTIONS</span>
+      <div class="archive-grid">
+        <article class="archive-card reveal">
+          <div class="pdf-cover">
+            <i class="fa-solid fa-file-pdf"></i><span>PDF 01</span>
           </div>
-        </div>
+          <div class="archive-info">
+            <span class="archive-label">অতি-সংক্ষিপ্ত প্রশ্নোত্তর</span>
+            <h3>Physics-I / Short Questions</h3>
+            <p>প্রশ্ন ১–১০</p>
+          </div>
+          <div class="archive-actions">
+            <a href="physics-short.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+              <i class="fa-solid fa-eye"></i> OPEN PDF
+            </a>
+            <a href="physics-short.pdf" download class="btn btn-outline">
+              <i class="fa-solid fa-download"></i> DOWNLOAD
+            </a>
+          </div>
+        </article>
 
-        <div class="archive-actions">
-          <a href="physics-mid-1.pdf" target="_blank" class="btn btn-primary">
-            <i class="fa-solid fa-up-right-from-square"></i>
-            OPEN PDF NOW
-          </a>
+        <article class="archive-card reveal">
+          <div class="pdf-cover">
+            <i class="fa-solid fa-file-pdf"></i><span>PDF 02</span>
+          </div>
+          <div class="archive-info">
+            <span class="archive-label">খ-বিভাগের উত্তর</span>
+            <h3>Physics-I / Section B</h3>
+            <p>প্রশ্ন ১১–২০</p>
+          </div>
+          <div class="archive-actions">
+            <a href="physics-kha.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+              <i class="fa-solid fa-eye"></i> OPEN PDF
+            </a>
+            <a href="physics-kha.pdf" download class="btn btn-outline">
+              <i class="fa-solid fa-download"></i> DOWNLOAD
+            </a>
+          </div>
+        </article>
 
-          <a href="physics-mid-1.pdf" download class="btn btn-outline">
-            <i class="fa-solid fa-download"></i>
-            DOWNLOAD PDF
-          </a>
-        </div>
+        <article class="archive-card reveal">
+          <div class="pdf-cover">
+            <i class="fa-solid fa-file-pdf"></i><span>PDF 03</span>
+          </div>
+          <div class="archive-info">
+            <span class="archive-label">গ-বিভাগের প্রশ্নোত্তর</span>
+            <h3>Physics-I / Section C</h3>
+            <p>প্রশ্ন ২১–২৭</p>
+          </div>
+          <div class="archive-actions">
+            <a href="physics-ga.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+              <i class="fa-solid fa-eye"></i> OPEN PDF
+            </a>
+            <a href="physics-ga.pdf" download class="btn btn-outline">
+              <i class="fa-solid fa-download"></i> DOWNLOAD
+            </a>
+          </div>
+        </article>
       </div>
 
-      <p class="pdf-note">
+      <p class="pdf-note reveal">
         <i class="fa-solid fa-circle-info"></i>
-        Keep the PDF in the same folder as index.html and name it
-        <b>physics-mid-1.pdf</b>.
+        To add or replace a PDF, put it beside index.html and keep the exact filename used in its card.
       </p>
-
     </section>
 
+    <section class="section social-links-section" id="social-links">
+      <div class="section-title reveal">
+        <div>
+          <span class="section-index">03 / STAY CONNECTED</span>
+          <h2>OUTSIDE THE <span>VAULT</span></h2>
+        </div>
+        <p>YOUR FAVOURITE PLATFORMS, ONE CLICK AWAY.</p>
+      </div>
+
+      <div class="social-links-grid">
+        <a class="social-link-card facebook-card reveal"
+           href="https://www.facebook.com/"
+           target="_blank" rel="noopener noreferrer">
+          <span class="social-icon"><i class="fa-brands fa-facebook-f"></i></span>
+          <span class="social-copy">
+            <strong>FACEBOOK</strong>
+            <small>CONNECT &amp; EXPLORE</small>
+          </span>
+          <i class="fa-solid fa-arrow-up-right-from-square social-arrow"></i>
+        </a>
+
+        <a class="social-link-card instagram-card reveal"
+           href="https://www.instagram.com/"
+           target="_blank" rel="noopener noreferrer">
+          <span class="social-icon"><i class="fa-brands fa-instagram"></i></span>
+          <span class="social-copy">
+            <strong>INSTAGRAM</strong>
+            <small>PHOTOS &amp; UPDATES</small>
+          </span>
+          <i class="fa-solid fa-arrow-up-right-from-square social-arrow"></i>
+        </a>
+
+        <a class="social-link-card youtube-card reveal"
+           href="https://music.youtube.com/"
+           target="_blank" rel="noopener noreferrer">
+          <span class="social-icon"><i class="fa-brands fa-youtube"></i></span>
+          <span class="social-copy">
+            <strong>YOUTUBE MUSIC</strong>
+            <small>LISTEN TO MUSIC</small>
+          </span>
+          <i class="fa-solid fa-arrow-up-right-from-square social-arrow"></i>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="footer-logo">
-      <i class="fa-solid fa-atom"></i>
-      QUANTUM ZONE
-    </div>
-    <p>LEARN THE RULES OF THE UNIVERSE.</p>
-    <span>STUDY VAULT / PHYSICS-I / 2026</span>
+    <span>QUANTUM ZONE <b>//</b> STUDY VAULT</span>
+    <span>BUILT TO EXPLORE THE UNKNOWN.</span>
   </footer>
 
   <script src="script.js"></script>
-
 </body>
 </html>
