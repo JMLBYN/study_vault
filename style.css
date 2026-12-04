@@ -933,3 +933,625 @@ button {
     filter: none;
   }
 }
+/* ======================================
+   QUANTUM ZONE — MIX ANIMATION PACK
+====================================== */
+
+/* CINEMATIC BOOT SCREEN */
+
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #030711;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.boot-screen.boot-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-content {
+  width: min(380px, 85%);
+  text-align: center;
+}
+
+.boot-atom {
+  font-size: 55px;
+  color: var(--cyan);
+  filter: drop-shadow(0 0 20px var(--cyan));
+  animation: bootSpin 3s linear infinite;
+}
+
+@keyframes bootSpin {
+  to { transform: rotate(360deg); }
+}
+
+.boot-label {
+  margin-top: 25px;
+  color: var(--cyan);
+  font: 700 12px "Orbitron", sans-serif;
+  letter-spacing: 5px;
+}
+
+.boot-content h1 {
+  margin: 18px 0;
+  font: 800 20px "Orbitron", sans-serif;
+  letter-spacing: 2px;
+}
+
+.boot-progress {
+  height: 4px;
+  overflow: hidden;
+  background: rgba(255,255,255,.1);
+  border-radius: 20px;
+}
+
+.boot-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--cyan);
+  box-shadow: 0 0 15px var(--cyan);
+  transition: width .12s linear;
+}
+
+#bootStatus {
+  margin: 15px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.boot-content small {
+  color: #536c82;
+  font: 9px "Orbitron", sans-serif;
+  letter-spacing: 2px;
+}
+
+/* HOLOGRAPHIC SCANNER */
+
+.archive-card,
+.quiz-box,
+.social-link-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.archive-card::before,
+.quiz-box::before,
+.social-link-card::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 234, 255, .07),
+    transparent
+  );
+  transition: top .65s ease;
+}
+
+.archive-card:hover::before,
+.quiz-box:hover::before,
+.social-link-card:hover::before {
+  top: 120%;
+}
+
+/* GLITCH HEADINGS */
+
+.section h2:hover {
+  animation: headingGlitch .3s steps(2);
+}
+
+@keyframes headingGlitch {
+  0% { transform: translateX(0); text-shadow: none; }
+  25% { transform: translateX(2px); text-shadow: -2px 0 #ff3d85; }
+  50% { transform: translateX(-2px); text-shadow: 2px 0 var(--cyan); }
+  100% { transform: translateX(0); text-shadow: none; }
+}
+
+/* PLAYER STATUS */
+
+.player-status {
+  max-width: 760px;
+  margin: 0 auto 18px;
+  padding: 17px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.player-avatar {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  background: rgba(0,234,255,.09);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 19px;
+}
+
+.player-label {
+  color: var(--muted);
+  font: 9px "Orbitron", sans-serif;
+  letter-spacing: 1px;
+}
+
+.player-info h3 {
+  margin-top: 5px;
+  font: 700 12px "Orbitron", sans-serif;
+}
+
+.xp-info {
+  width: 180px;
+  text-align: right;
+}
+
+#xpText {
+  color: var(--cyan);
+  font: 700 13px "Orbitron", sans-serif;
+}
+
+.xp-track {
+  height: 5px;
+  margin: 8px 0;
+  overflow: hidden;
+  background: rgba(255,255,255,.1);
+  border-radius: 10px;
+}
+
+#xpProgress {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+  transition: width .5s ease;
+}
+
+#levelText {
+  color: var(--muted);
+  font: 9px "Orbitron", sans-serif;
+}
+
+/* ENERGY PULSE */
+
+.energy-pulse {
+  position: fixed;
+  z-index: 500;
+  width: 30px;
+  height: 30px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: 3px solid var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 25px var(--cyan), inset 0 0 15px var(--cyan);
+  animation: energyExpand .65s ease-out forwards;
+}
+
+@keyframes energyExpand {
+  from { opacity: .9; width: 20px; height: 20px; }
+  to { opacity: 0; width: 260px; height: 260px; }
+}
+
+/* XP REWARD POPUP */
+
+.xp-popup {
+  position: fixed;
+  z-index: 600;
+  top: 90px;
+  right: 25px;
+  padding: 13px 19px;
+  color: var(--cyan);
+  background: rgba(5, 18, 30, .95);
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  box-shadow: 0 0 25px rgba(0,234,255,.15);
+  font: 800 13px "Orbitron", sans-serif;
+  animation: xpFloat 1.7s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes xpFloat {
+  0% { opacity: 0; transform: translateY(15px); }
+  15% { opacity: 1; transform: translateY(0); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-25px); }
+}
+
+/* 3D CARD TILT */
+
+.archive-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* MOBILE */
+
+@media (max-width: 620px) {
+  .player-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .xp-info {
+    width: 100%;
+    text-align: left;
+  }
+
+  .xp-popup {
+    right: 12px;
+    top: 75px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-screen {
+    display: none;
+  }
+
+  .energy-pulse,
+  .xp-popup {
+    animation: none;
+  }
+
+  .archive-card,
+  .social-link-card {
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   QUANTUM ZONE 3.0 — NEW ANIMATION SYSTEM
+========================================= */
+
+/* RADAR */
+.atom-container {
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.radar-ring {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(0,234,255,.18);
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 37px,
+    rgba(0,234,255,.08) 38px 39px
+  );
+}
+
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 285deg,
+    rgba(0,234,255,.02) 310deg,
+    rgba(0,234,255,.3) 360deg
+  );
+  animation: radarSpin 5s linear infinite;
+}
+
+@keyframes radarSpin {
+  to { transform: rotate(360deg); }
+}
+
+.radar-blip {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--green);
+  animation: blipPulse 2s infinite;
+}
+
+.blip-one { top: 25%; left: 68%; }
+.blip-two { bottom: 27%; left: 25%; animation-delay: 1s; }
+
+@keyframes blipPulse {
+  50% { opacity: .2; transform: scale(.5); }
+}
+
+.atom-container.secret-active .atom-core {
+  animation: secretCharge .7s infinite alternate;
+}
+
+@keyframes secretCharge {
+  to {
+    transform: scale(1.3) rotate(30deg);
+    filter: drop-shadow(0 0 35px white);
+  }
+}
+
+/* CONNECTED PARTICLE NETWORK */
+#particles {
+  overflow: hidden;
+}
+
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* PORTAL TRANSITION */
+.portal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  background: rgba(3,7,17,.94);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s, visibility .25s;
+}
+
+.portal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.portal-ring {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--cyan), inset 0 0 20px var(--cyan);
+}
+
+.portal-overlay.active .portal-ring {
+  animation: portalExpand .75s ease-out forwards;
+}
+
+.portal-overlay > span {
+  position: absolute;
+  margin-top: 130px;
+  color: var(--cyan);
+  font: 700 11px "Orbitron", sans-serif;
+  letter-spacing: 3px;
+}
+
+@keyframes portalExpand {
+  to {
+    width: 160vmax;
+    height: 160vmax;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* COMBO */
+.quiz-combo {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 15px;
+  padding: 7px 12px;
+  color: var(--cyan);
+  background: rgba(0,234,255,.07);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: 700 10px "Orbitron", sans-serif;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+.quiz-combo.combo-active {
+  color: #fff;
+  border-color: var(--green);
+  background: rgba(85,255,189,.12);
+  box-shadow: 0 0 20px rgba(85,255,189,.2);
+  animation: comboPop .35s ease;
+}
+
+@keyframes comboPop {
+  50% { transform: scale(1.15); }
+}
+
+/* ACHIEVEMENT TOAST */
+.achievement-toast {
+  position: fixed;
+  z-index: 9500;
+  left: 50%;
+  top: 95px;
+  width: min(340px, 90%);
+  padding: 17px 20px;
+  color: var(--white);
+  text-align: center;
+  background: rgba(5,18,30,.97);
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(0,234,255,.2);
+  font: 700 12px "Orbitron", sans-serif;
+  opacity: 0;
+  transform: translate(-50%,-20px);
+  pointer-events: none;
+}
+
+.achievement-toast.show {
+  animation: achievementIn 3.2s ease forwards;
+}
+
+@keyframes achievementIn {
+  0% { opacity: 0; transform: translate(-50%,-20px); }
+  12%, 80% { opacity: 1; transform: translate(-50%,0); }
+  100% { opacity: 0; transform: translate(-50%,-15px); }
+}
+
+/* SECRET ARCHIVE */
+.secret-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0,5,14,.92);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition: .35s;
+}
+
+.secret-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.secret-panel {
+  position: relative;
+  width: min(440px,100%);
+  padding: 38px 25px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(0,234,255,.13),transparent 60%),
+    #071522;
+  border: 1px solid var(--cyan);
+  border-radius: 14px;
+  box-shadow: 0 0 50px rgba(0,234,255,.15);
+  transform: scale(.85);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+
+.secret-modal.open .secret-panel {
+  transform: scale(1);
+}
+
+.secret-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.secret-kicker {
+  color: var(--cyan);
+  font: 700 9px "Orbitron", sans-serif;
+  letter-spacing: 3px;
+}
+
+.secret-panel h2 {
+  margin: 20px 0 10px;
+  font: 900 32px "Orbitron", sans-serif;
+}
+
+.secret-panel h2 span { color: var(--cyan); }
+
+.secret-panel > p {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.secret-file {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 28px 0 22px;
+  padding: 17px;
+  text-align: left;
+  background: rgba(0,234,255,.06);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.secret-file > i {
+  color: var(--cyan);
+  font-size: 28px;
+}
+
+.secret-file div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.secret-file strong {
+  font: 700 10px "Orbitron", sans-serif;
+}
+
+.secret-file small {
+  color: var(--muted);
+  font: 9px "Orbitron", sans-serif;
+}
+
+.secret-open {
+  width: 100%;
+}
+
+.secret-foot {
+  display: block;
+  margin-top: 22px;
+  color: #607b91;
+  font: 8px "Orbitron", sans-serif;
+  letter-spacing: 2px;
+}
+
+/* PERFORMANCE AND MOBILE */
+@media (max-width: 620px) {
+  .radar-ring {
+    width: 270px;
+    height: 270px;
+  }
+
+  .secret-panel {
+    padding: 35px 20px;
+  }
+
+  .portal-overlay > span {
+    margin-top: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep,
+  .radar-blip,
+  .atom-container.secret-active .atom-core {
+    animation: none !important;
+  }
+
+  .portal-overlay,
+  .secret-panel,
+  .achievement-toast {
+    transition: none !important;
+  }
+}

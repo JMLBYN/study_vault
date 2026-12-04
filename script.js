@@ -320,35 +320,47 @@ function loadQuestion() {
   quizBox.classList.add("question-change");
 }
 
+
 function selectAnswer(selectedButton, isCorrect) {
   if (answered) return;
 
   answered = true;
 
   const allOptions = document.querySelectorAll(".quiz-option");
-
-  allOptions.forEach(button => {
-    button.disabled = true;
-  });
+  allOptions.forEach(button => button.disabled = true);
 
   if (isCorrect) {
     selectedButton.classList.add("correct");
-    quizFeedback.textContent = "সঠিক উত্তর! দারুণ করেছো।";
-    quizFeedback.className = "good";
     score++;
+
+    awardXP(10);
+    updateCombo(true);
+
+    if (score === 1) {
+      unlockAchievement("first-discovery", "FIRST DISCOVERY", "Your first correct answer!");
+    }
+
   } else {
     selectedButton.classList.add("wrong");
+    updateCombo(false);
+
     quizFeedback.textContent = "উত্তরটি সঠিক নয়। পরের প্রশ্নে চেষ্টা করো।";
     quizFeedback.className = "bad";
 
-    const correctIndex = questions[currentQuestion].answer;
-    const correctText = questions[currentQuestion].options[correctIndex];
+    const correctText = questions[currentQuestion].options[
+      questions[currentQuestion].answer
+    ];
 
     allOptions.forEach(button => {
       if (button.textContent.includes(correctText)) {
         button.classList.add("correct");
       }
     });
+  }
+
+  if (isCorrect) {
+    quizFeedback.textContent = "সঠিক উত্তর! দারুণ করেছো।";
+    quizFeedback.className = "good";
   }
 
   scoreDisplay.textContent = `স্কোর: ${toBanglaNumber(score)}`;
@@ -405,3 +417,499 @@ nextQuiz.addEventListener("click", () => {
 });
 
 loadQuestion();
+/* ======================================
+   CINEMATIC BOOT SEQUENCE
+====================================== */
+
+const bootScreen = document.getElementById("bootScreen");
+const bootProgress = document.getElementById("bootProgress");
+const bootStatus = document.getElementById("bootStatus");
+const bootTitle = document.getElementById("bootTitle");
+
+const bootMessages = [
+  "Connecting to physics database...",
+  "Loading study materials...",
+  "Initializing mission system...",
+  "Preparing your laboratory...",
+  "Quantum Zone is ready."
+];
+
+function startBootSequence() {
+  if (!bootScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    bootScreen?.classList.add("boot-hidden");
+    return;
+  }
+
+  let progress = 0;
+
+  const bootTimer = setInterval(() => {
+    progress += 2;
+
+    bootProgress.style.width = `${progress}%`;
+
+    const messageIndex = Math.min(
+      Math.floor(progress / 20),
+      bootMessages.length - 1
+    );
+
+    bootStatus.textContent = bootMessages[messageIndex];
+
+    if (progress >= 100) {
+      clearInterval(bootTimer);
+
+      bootTitle.textContent = "SYSTEM ONLINE";
+
+      setTimeout(() => {
+        bootScreen.classList.add("boot-hidden");
+      }, 450);
+    }
+  }, 35);
+}
+
+startBootSequence();
+
+
+/* ======================================
+   XP REWARD SYSTEM
+====================================== */
+
+let totalXP = Number(localStorage.getItem("quantumXP")) || 0;
+
+const xpText = document.getElementById("xpText");
+const xpProgress = document.getElementById("xpProgress");
+const levelText = document.getElementById("levelText");
+
+function updateXP() {
+  const level = Math.floor(totalXP / 100) + 1;
+  const currentLevelXP = totalXP % 100;
+
+  if (xpText) xpText.textContent = `${totalXP} XP`;
+  if (xpProgress) xpProgress.style.width = `${currentLevelXP}%`;
+  if (levelText) levelText.textContent = `LEVEL ${String(level).padStart(2, "0")}`;
+}
+
+function awardXP(amount) {
+  totalXP += amount;
+
+  localStorage.setItem("quantumXP", totalXP);
+
+  updateXP();
+  showXPPopup(amount);
+  createEnergyPulse();
+}
+
+function showXPPopup(amount) {
+  const popup = document.createElement("div");
+
+  popup.className = "xp-popup";
+  popup.textContent = `+${amount} XP`;
+
+  document.body.appendChild(popup);
+
+  setTimeout(() => popup.remove(), 1800);
+}
+
+function createEnergyPulse() {
+  const pulse = document.createElement("div");
+
+  pulse.className = "energy-pulse";
+
+  document.body.appendChild(pulse);
+
+  setTimeout(() => pulse.remove(), 700);
+}
+
+updateXP();
+
+
+/* ======================================
+   3D TILT ON PDF CARDS
+====================================== */
+
+const tiltCards = document.querySelectorAll(".archive-card");
+
+tiltCards.forEach(card => {
+  card.addEventListener("mousemove", event => {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    const rect = card.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    const rotateY = ((x / rect.width) - 0.5) * 8;
+    const rotateX = ((y / rect.height) - 0.5) * -8;
+
+    card.style.transform =
+      `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "";
+  });
+});
+
+
+/* ======================================
+   MAGNETIC BUTTON EFFECT
+====================================== */
+
+const magneticButtons = document.querySelectorAll(".hero-buttons .btn");
+
+magneticButtons.forEach(button => {
+  button.addEventListener("mousemove", event => {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    const rect = button.getBoundingClientRect();
+
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+
+    button.style.transform = `translate(${x * 0.08}px, ${y * 0.12}px)`;
+  });
+
+  button.addEventListener("mouseleave", () => {
+    button.style.transform = "";
+  });
+});
+// SAFETY FALLBACK: never leave the intro loader stuck
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const loader = document.querySelector(
+      "#bootScreen, #boot-screen, .boot-screen, .loading-screen"
+    );
+
+    if (loader) {
+      loader.classList.add("loaded");
+      loader.style.opacity = "0";
+
+      setTimeout(() => {
+        loader.style.display = "none";
+      }, 700);
+    }
+
+    document.body.classList.remove("loading");
+  }, 2500);
+});
+
+/* ==========================================
+   QUANTUM ZONE 3.0 — FEATURE SYSTEM
+========================================== */
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+
+/* 1. CONNECTED PARTICLE NETWORK */
+
+(function createParticleNetwork() {
+  const container = document.getElementById("particles");
+
+  if (!container || reducedMotion) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "particle-canvas";
+  container.appendChild(canvas);
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width, height;
+  let particles = [];
+  let animationId;
+
+  const particleCount = window.innerWidth < 620 ? 24 : 45;
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  function createParticles() {
+    particles = Array.from({ length: particleCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - .5) * .35,
+      vy: (Math.random() - .5) * .35,
+      radius: Math.random() * 1.5 + 1
+    }));
+  }
+
+  function animate() {
+    animationId = requestAnimationFrame(animate);
+
+    if (document.hidden) return;
+
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach((p, i) => {
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < 0 || p.y > height) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0,234,255,.45)";
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const other = particles[j];
+        const dx = p.x - other.x;
+        const dy = p.y - other.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 115) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(other.x, other.y);
+          ctx.strokeStyle =
+            `rgba(0,234,255,${.12 * (1 - distance / 115)})`;
+          ctx.lineWidth = .7;
+          ctx.stroke();
+        }
+      }
+    });
+  }
+
+  resize();
+  createParticles();
+  animate();
+
+  window.addEventListener("resize", () => {
+    resize();
+    createParticles();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !animationId) animate();
+  });
+})();
+
+
+/* 2. PORTAL TRANSITIONS */
+
+const portalOverlay = document.getElementById("portalOverlay");
+
+function triggerPortal() {
+  if (!portalOverlay || reducedMotion) return;
+
+  portalOverlay.classList.remove("active");
+  void portalOverlay.offsetWidth;
+  portalOverlay.classList.add("active");
+
+  setTimeout(() => {
+    portalOverlay.classList.remove("active");
+  }, 850);
+}
+
+document.querySelectorAll(".portal-link, .pdf-link").forEach(link => {
+  link.addEventListener("click", () => {
+    triggerPortal();
+  });
+});
+
+
+/* 3. COMBO STREAK SYSTEM */
+
+let combo = 0;
+let bestCombo = Number(localStorage.getItem("quantumBestCombo")) || 0;
+
+const comboBadge = document.getElementById("comboBadge");
+
+function updateCombo(correct) {
+  if (correct) {
+    combo++;
+
+    if (combo > bestCombo) {
+      bestCombo = combo;
+      localStorage.setItem("quantumBestCombo", bestCombo);
+    }
+
+    if (combo === 5) {
+      unlockAchievement(
+        "on-fire",
+        "ON FIRE",
+        "Five correct answers in a row!"
+      );
+    }
+
+  } else {
+    combo = 0;
+  }
+
+  if (comboBadge) {
+    comboBadge.textContent = `⚡ COMBO x${combo}`;
+
+    comboBadge.classList.toggle("combo-active", combo >= 2);
+
+    comboBadge.classList.remove("combo-pop");
+    void comboBadge.offsetWidth;
+    comboBadge.classList.add("combo-pop");
+  }
+}
+
+
+/* 4. ACHIEVEMENT SYSTEM */
+
+let unlockedAchievements = [];
+
+try {
+  unlockedAchievements = JSON.parse(
+    localStorage.getItem("quantumAchievements") || "[]"
+  );
+
+  if (!Array.isArray(unlockedAchievements)) {
+    unlockedAchievements = [];
+  }
+} catch {
+  unlockedAchievements = [];
+}
+
+const achievementToast = document.getElementById("achievementToast");
+
+function unlockAchievement(id, title, description) {
+  if (unlockedAchievements.includes(id)) return;
+
+  unlockedAchievements.push(id);
+
+  localStorage.setItem(
+    "quantumAchievements",
+    JSON.stringify(unlockedAchievements)
+  );
+
+  if (!achievementToast) return;
+
+  achievementToast.innerHTML = `
+    <div style="color:#00eaff;margin-bottom:8px">
+      <i class="fa-solid fa-trophy"></i> ACHIEVEMENT UNLOCKED
+    </div>
+    <strong>${title}</strong>
+    <div style="font:13px Rajdhani;margin-top:5px;color:#8da4b8">
+      ${description}
+    </div>
+  `;
+
+  achievementToast.classList.remove("show");
+  void achievementToast.offsetWidth;
+  achievementToast.classList.add("show");
+
+  createEnergyPulse();
+}
+
+
+/* 5. QUIZ COMPLETION ACHIEVEMENT */
+
+const originalShowResults = showResults;
+
+showResults = function() {
+  originalShowResults();
+
+  unlockAchievement(
+    "mind-engine",
+    "MIND ENGINE",
+    "You completed the Physics quiz!"
+  );
+
+  if (score >= 23) {
+    unlockAchievement(
+      "physics-master",
+      "PHYSICS MASTER",
+      "You scored 23 or more!"
+    );
+  }
+};
+
+
+/* 6. SECRET ATOM — HIDDEN BONUS PDF */
+
+const secretAtom = document.getElementById("secretAtom");
+const secretModal = document.getElementById("secretModal");
+const secretClose = document.getElementById("secretClose");
+
+let atomClicks = 0;
+let atomClickTimer;
+
+const secretAlreadyFound =
+  localStorage.getItem("quantumSecretFound") === "true";
+
+function openSecretArchive() {
+  if (!secretModal) return;
+
+  secretModal.classList.add("open");
+  secretModal.setAttribute("aria-hidden", "false");
+
+  unlockAchievement(
+    "quantum-explorer",
+    "QUANTUM EXPLORER",
+    "You discovered the hidden archive!"
+  );
+}
+
+function closeSecretArchive() {
+  secretModal?.classList.remove("open");
+  secretModal?.setAttribute("aria-hidden", "true");
+}
+
+if (secretAtom) {
+  secretAtom.addEventListener("click", () => {
+
+    // Previously discovered visitors can open it again.
+    if (localStorage.getItem("quantumSecretFound") === "true") {
+      openSecretArchive();
+      return;
+    }
+
+    atomClicks++;
+
+    secretAtom.classList.add("secret-active");
+
+    clearTimeout(atomClickTimer);
+
+    atomClickTimer = setTimeout(() => {
+      atomClicks = 0;
+      secretAtom.classList.remove("secret-active");
+    }, 2500);
+
+    if (atomClicks >= 5) {
+      clearTimeout(atomClickTimer);
+
+      localStorage.setItem("quantumSecretFound", "true");
+
+      secretAtom.classList.remove("secret-active");
+
+      triggerPortal();
+
+      setTimeout(openSecretArchive, reducedMotion ? 0 : 450);
+    }
+  });
+}
+
+secretClose?.addEventListener("click", closeSecretArchive);
+
+secretModal?.addEventListener("click", event => {
+  if (event.target === secretModal) {
+    closeSecretArchive();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeSecretArchive();
+});
+
+
+/* 7. BOOT SCREEN SAFETY */
+
+(function fixBootScreen() {
+  const screen = document.getElementById("bootScreen");
+
+  if (!screen) return;
+
+  // The original boot system runs above this block.
+  // This is an emergency fallback if anything goes wrong.
+  setTimeout(() => {
+    screen.classList.add("boot-hidden");
+  }, 6500);
+})();
